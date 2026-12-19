@@ -1,40 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ReflexGrid</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f19" />
+  <title>ReflexGrid v2.0</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<div class="container">
-<h1>ReflexGrid</h1>
+  <div class="app">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>ReflexGrid</h1>
+        <span class="version-tag">v2.0</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="sound-toggle" class="icon-btn" type="button" aria-label="Toggle sound" title="Toggle sound">
+          🔊
+        </button>
+      </div>
+    </header>
 
-<div class="stats">
-<div>Score: <span id="score">0</span></div>
-<div>Best: <span id="high-score">0</span></div>
-</div>
+    <!-- Live HUD -->
+    <section class="hud" aria-label="Game stats">
+      <div class="hud-card">
+        <span class="hud-label">Score</span>
+        <span id="score" class="hud-value">0</span>
+      </div>
+      <div class="hud-card hud-card--combo" id="combo-card">
+        <span class="hud-label">Combo</span>
+        <span id="combo" class="hud-value">x1</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Time</span>
+        <span id="timer" class="hud-value">30s</span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Best</span>
+        <span id="high-score" class="hud-value">0</span>
+      </div>
+    </section>
 
-<div class="timer-wrap">
-<div id="timer-bar" class="timer-bar"></div>
-</div>
+    <!-- Main Playfield -->
+    <main class="stage">
+      <!-- 4x4 Grid (populated by game.js) -->
+      <div id="grid" class="grid" role="grid" aria-label="Reflex grid"></div>
 
-<div id="grid" class="grid">
-<div class="tile" data-index="0"></div>
-<div class="tile" data-index="1"></div>
-<div class="tile" data-index="2"></div>
-<div class="tile" data-index="3"></div>
-<div class="tile" data-index="4"></div>
-<div class="tile" data-index="5"></div>
-<div class="tile" data-index="6"></div>
-<div class="tile" data-index="7"></div>
-<div class="tile" data-index="8"></div>
-</div>
+      <!-- Start Overlay -->
+      <div id="start-overlay" class="overlay">
+        <div class="overlay-card">
+          <h2 class="overlay-title">Choose Mode</h2>
 
-<p id="status">Tap Start to play</p>
-<button id="start-btn">Start</button>
-</div>
+          <div class="mode-selector" role="radiogroup" aria-label="Game Mode">
+            <button class="mode-btn active" data-mode="classic" type="button">
+              <span class="mode-title">Classic</span>
+              <span class="mode-sub">30s</span>
+            </button>
+            <button class="mode-btn" data-mode="sudden" type="button">
+              <span class="mode-title">Sudden Death</span>
+              <span class="mode-sub">1 Miss = Out</span>
+            </button>
+            <button class="mode-btn" data-mode="blitz" type="button">
+              <span class="mode-title">Blitz</span>
+              <span class="mode-sub">60s Fast</span>
+            </button>
+          </div>
 
-<script src="game.js"></script>
+          <div class="tile-legend">
+            <div class="legend-item">
+              <span class="legend-swatch swatch--normal"></span>
+              <span>Target <strong>+1</strong></span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch swatch--gold"></span>
+              <span>Gold <strong>+3 &amp; +1.5s</strong></span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-swatch swatch--bomb"></span>
+              <span>Bomb <strong>Avoid</strong></span>
+            </div>
+          </div>
+
+          <button id="start-btn" class="primary-btn" type="button">Start Game</button>
+        </div>
+      </div>
+
+      <!-- Game Over / Post-Game Stats Overlay -->
+      <div id="gameover-overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <div id="new-best-badge" class="best-badge hidden">★ NEW PERSONAL BEST</div>
+          <h2 class="overlay-title">Round Complete</h2>
+          <p id="gameover-mode" class="overlay-sub">Classic Mode</p>
+
+          <div class="final-score-wrap">
+            <span class="final-score-label">Final Score</span>
+            <span id="final-score" class="final-score-value">0</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-label">Avg Reaction</span>
+              <span id="stat-reaction" class="stat-value">0 ms</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Accuracy</span>
+              <span id="stat-accuracy" class="stat-value">0%</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Max Combo</span>
+              <span id="stat-combo" class="stat-value">0</span>
+            </div>
+          </div>
+
+          <div class="overlay-actions">
+            <button id="restart-btn" class="primary-btn" type="button">Play Again</button>
+            <button id="change-mode-btn" class="secondary-btn" type="button">Change Mode</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
 </body>
 </html>
